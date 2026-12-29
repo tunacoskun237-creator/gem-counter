@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gem Counter</title>
+<meta name="description" content="Roblox raid kazançlarını ekrandan okuyup sayan ücretsiz Windows uygulaması. A free Windows app that counts Roblox raid rewards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%2319c5e8' d='M2 1h4v1h1v2H6v1H5v1H3V5H2V4H1V2h1z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Pixelify+Sans:wght@600&display=swap">
+<style>
+:root{color-scheme:light;--sun:#f7d936;--ink:#1a1032;--deep:#2c2454;--sky:#62bef7;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+html[lang=tr] .en,html[lang=en] .tr{display:none}
+h1,h2,h3{font-family:"Pixelify Sans","Nunito Sans",sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,7vw,68px)}h2{font-size:clamp(30px,4.5vw,42px)}h3{font-size:23px}
+p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+header .in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+header{padding:14px max(5vw,16px)}header nav{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+header a{text-decoration:none;font-weight:700;padding:10px 0}header a:hover{text-decoration:underline}
+.logo{font:600 24px "Pixelify Sans",sans-serif;display:flex;gap:10px;align-items:center}
+button{font:700 16px "Nunito Sans",sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:6px;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #0b5bd3;outline-offset:3px}
+.hero{padding-top:28px}.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero p{font-size:20px;margin:20px 0 28px}
+.get{display:inline-block;background:var(--ink);color:var(--sun);font-weight:700;font-size:20px;text-decoration:none;padding:16px 26px;border-radius:8px}.get:hover{background:#3b2a78}
+small{display:block;font-size:15px;margin-top:14px}
+.shot{position:relative;justify-self:center}.shot img{display:block;width:min(100%,350px);height:auto;border-radius:10px;box-shadow:14px 14px 0 var(--sky)}
+.shot svg{position:absolute;left:-46px;bottom:-26px;width:112px}
+.sky{background:var(--sky)}.night{background:var(--deep);color:#f3f0ff}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:32px}
+.three p{margin-top:8px}
+.off{margin-top:36px;padding:18px 22px;background:var(--ink);color:#f3f0ff;border-radius:8px;max-width:none}
+ol{margin:28px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:18px}
+ol li{counter-increment:n;display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:start}
+ol li::before{content:counter(n);font:600 28px/52px "Pixelify Sans",sans-serif;text-align:center;background:var(--sky);color:var(--ink);border-radius:8px;height:52px}
+
+.list ul{margin:18px 0 0;padding-left:20px}.list li{margin-bottom:10px}
+code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+footer{background:var(--ink);color:#d9d2f3;padding:28px max(5vw,16px);font-size:15px}
+@media(max-width:760px){.hero .in,.three{grid-template-columns:minmax(0,1fr)}.shot{justify-self:start}.shot svg{left:auto;right:-30px;width:88px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <span class="logo"><svg width="30" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1a1032" d="M2 0h4v1h1v2H6v1H5v1H3V4H2V3H1V1h1z"/><path fill="#19c5e8" d="M2 1h4v2H5v1H3V3H2z"/><path fill="#c8fbff" d="M2 1h2v1H2z"/></svg>Gem Counter</span>
+  <nav>
+    <a href="#neler"><span class="tr">Neler yapar</span><span class="en">What it does</span></a>
+    <a href="#kurulum"><span class="tr">Kurulum</span><span class="en">Setup</span></a>
+    <button id="dil" type="button">English</button>
+  </nav>
+</div></header>
+
+<main>
+<section class="band hero"><div class="in">
+  <div>
+    <h1><span class="tr">Raid kazancını senin yerine sayar</span><span class="en">It counts your raid rewards for you</span></h1>
+    <p class="tr">Açık Roblox pencerelerini izler, raid sonuç ekranındaki gem, ore ve shard sayılarını okur, hepsini hesap hesap toplar. Aynı anda 4 pencereyle çalışır.</p>
+    <p class="en">It watches your open Roblox windows, reads the gems, ore and shards on the raid result screen, and adds them up per account. It works with 4 windows at once.</p>
+    <a class="get" href="GemCounter.exe" download><span class="tr">Windows için indir</span><span class="en">Download for Windows</span></a>
+    <small><span class="tr">Ücretsiz, 114 KB, 64 bit Windows. Kurulum yok. Uygulama İngilizcedir.</span><span class="en">Free, 114 KB, 64-bit Windows. No installer.</span></small>
+  </div>
+  <div class="shot">
+    <img src="app.png" width="384" height="841" alt="Gem Counter window: 289,870 gems in total, four accounts and the items dropped">
+    <svg viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1a1032" d="M4 0h8v1h2v2h2v3h-2v2h-2v2h-2v2H9v2H7v-2H6v-2H4V8H2V6H0V3h2V1h2z"/><path fill="#19c5e8" d="M4 1h8v2h2v2h-2v2h-2v2H9v3H7V9H6V7H4V5H2V3h2z"/><path fill="#7ff3e4" d="M6 3h4v2H9v5H7V5H6z"/><path fill="#fff" d="M4 1h3v1H5v1H4z"/><path fill="#0a86b8" d="M10 3h4v2h-2v2h-2v2H9V5h1z"/></svg>
+  </div>
+</div></section>
+
+<section class="band sky" id="neler"><div class="in">
+  <h2><span class="tr">Neler yapar</span><span class="en">What it does</span></h2>
+  <div class="three">
+    <div><h3><span class="tr">Sayar</span><span class="en">Counts</span></h3>
+      <p class="tr">Her raid sonucunu okur; hesap başına toplamı ve saatlik gem hızını gösterir. Kayıtları kendi bilgisayarında bir dosyada tutar.</p>
+      <p class="en">Reads every raid result and shows totals per account and gems per hour. Records stay in a file on your own computer.</p></div>
+    <div><h3><span class="tr">Odayı kurar</span><span class="en">Builds the party</span></h3>
+      <p class="tr">Pixelmas raidinde Blizzard odasını VIP rozetli hesapla açar, diğer hesapları odaya sokar, Auto Raid'i başlatır.</p>
+      <p class="en">Opens a Blizzard party for the Pixelmas raid on the account with the VIP badge, brings the others in and turns Auto Raid on.</p></div>
+    <div><h3><span class="tr">Zamanlı işler</span><span class="en">Timed jobs</span></h3>
+      <p class="tr">4 saat 10 dakikada bir 50 Elemental Key ilanı açar, 600.000 gemde bir Luck basar, 10 dakikada bir pencerelere çift tıklar.</p>
+      <p class="en">Offers to buy 50 Elemental Keys every 4 h 10 min, buys Luck every 600,000 gems, and double-clicks the windows every 10 minutes.</p></div>
+  </div>
+  <p class="off tr"><strong>Gem harcayan ve tıklayan seçenekler kapalı gelir.</strong> Açmadığın sürece uygulama sadece sayar ve Roblox pencerelerini ekrana dizer. Key ilanı ve Luck gerçek gemlerini harcar.</p>
+  <p class="off en"><strong>Everything that spends gems or clicks is off at first.</strong> Until you turn it on, the app only counts and lines up your Roblox windows. Key offers and Luck spend your real gems.</p>
+</div></section>
+
+<section class="band night" id="kurulum"><div class="in">
+  <h2><span class="tr">Kurulum</span><span class="en">Setup</span></h2>
+  <ol>
+    <li><p class="tr">Dosyayı indir ve kendine ait boş bir klasöre koy. Kayıtlar yanında açılan <code>records</code> klasöründe durur.</p><p class="en">Download the file and put it in an empty folder of its own. Records are kept beside it in a folder called <code>records</code>.</p></li>
+    <li><p class="tr">Aç. Uygulama dijital olarak imzalı değil, bu yüzden Windows uyarı gösterebilir. Dosyaya güvenmiyorsan çalıştırma.</p><p class="en">Open it. The app isn't digitally signed, so Windows may show a warning. If you don't trust the file, don't run it.</p></li>
+    <li><p class="tr">Roblox pencerelerini aç, sonra <strong>Start</strong>'a bas. Pencereleri simge durumuna küçültme, yoksa okunamaz.</p><p class="en">Open your Roblox windows, then press <strong>Start</strong>. Don't minimize them, or they can't be read.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="denenmeyenler"><div class="in list">
+  <div><h2><span class="tr">Henüz denenmeyenler</span><span class="en">Not tested yet</span></h2>
+    <ul class="tr"><li>Oyunda yalnızca Türkçe sürümü, tek bir Windows 11 bilgisayarda denendi. Bu İngilizce sürüm henüz oyunda denenmedi.</li><li>Başka bilgisayarlarda ve dillerde sayıları yanlış okuyabilir.</li><li>Oyundan gerçekten atılınca yeniden bağlanma denenmedi.</li><li>Luck düğmesine gerçekten basma denenmedi.</li></ul>
+    <ul class="en"><li>Only the Turkish version has been used in the game, on one Windows 11 computer. This English version has not been tried in the game yet.</li><li>On other computers and languages it may misread numbers.</li><li>Reconnecting after a real disconnect is untested.</li><li>The actual Luck press is untested.</li></ul></div>
+</div></section>
+</main>
+
+<footer><div class="in"><span class="tr">İndirdiğin dosyayı doğrulamak için SHA-256:</span><span class="en">SHA-256, to verify your download:</span><br><code>62CC499B8124BFCAA26556C32DECD8BF7E43CE5149A9B6024401954F80FC2678</code></div></footer>
+
+<script>
+{
+  const h=document.documentElement,b=document.getElementById('dil');
+  const set=l=>{h.lang=l;b.textContent=l==='tr'?'English':'Türkçe'};
+  let l=(navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en';
+  try{l=localStorage.getItem('dil')||l}catch(e){}
+  set(l);
+  b.addEventListener('click',()=>{const n=h.lang==='tr'?'en':'tr';set(n);try{localStorage.setItem('dil',n)}catch(e){}});
+}
+</script>
+</body>
+</html>
